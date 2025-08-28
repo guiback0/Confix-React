@@ -7,7 +7,7 @@ const Layout = ({ children }) => {
       <header className="layout-header">
         <nav className="layout-nav">
           <Link to="/" className="layout-nav-logo">
-            ConferenceApp
+            Confit
           </Link>
           <ul className="layout-nav-links">
             <li>

@@ -1,0 +1,64 @@
+.conferences-card-list {
+  width: 100%;
+}
+
+.conferences-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.conference-card-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.conference-card-container .card {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.conference-card-actions {
+  margin-top: 1rem;
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.conferences-empty {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #7f8c8d;
+  font-size: 1.1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .conferences-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .conference-card-actions {
+    padding: 0 1rem 1rem;
+  }
+  
+  .conference-card-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .conferences-grid {
+    gap: 0.75rem;
+  }
+  
+  .conference-card-actions {
+    padding: 0 0.75rem 0.75rem;
+  }
+}

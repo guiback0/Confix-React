@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Button from '../../shared/Button/Button';
 import './LoginPage.css';
 
 const LoginPage = () => {
@@ -47,7 +48,7 @@ const LoginPage = () => {
             required
           />
         </div>
-        <button type="submit">Se connecter</button>
+        <Button type="submit" variant="primary">Se connecter</Button>
       </form>
     </div>
   );
