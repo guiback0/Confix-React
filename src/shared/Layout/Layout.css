@@ -32,12 +32,21 @@
   margin: 0;
   padding: 0;
   gap: 2rem;
+  align-items: center;
+}
+
+.layout-nav-links li {
+  display: flex;
+  align-items: center;
 }
 
 .layout-nav-link {
   color: white;
   text-decoration: none;
   transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 
 .layout-nav-link:hover {
@@ -59,4 +68,16 @@
   text-align: center;
   padding: 1rem 0;
   margin-top: auto;
+}
+
+.layout-user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.layout-user-name {
+  color: white;
+  font-weight: 500;
+  white-space: nowrap;
 }
