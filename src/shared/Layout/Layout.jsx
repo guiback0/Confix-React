@@ -20,6 +20,11 @@ const Layout = ({ children }) => {
                 Connexion
               </Link>
             </li>
+            <li>
+              <Link to="/signup" className="layout-nav-link">
+                Inscription
+              </Link>
+            </li>
           </ul>
         </nav>
       </header>
