@@ -14,7 +14,7 @@ const HomePage = () => {
          setTimeout(() => {
             setConferences(mockConferences);
             setLoading(false);
-         }, 1500);
+         }, 500);
       };
 
       fetchConferences();
@@ -27,7 +27,9 @@ const HomePage = () => {
    return (
       <div className="home-page">
          <h1>Liste des Conférences</h1>
-         <p>Bienvenue sur notre plateforme de gestion de conférences.</p>
+         <p className="subtitle">
+            Bienvenue sur notre plateforme de gestion de conférences.
+         </p>
 
          <ConferencesCardList conferences={conferences} />
       </div>

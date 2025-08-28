@@ -1,0 +1,32 @@
+
+.admin-users-controls {
+   display: flex;
+   justify-content: center;
+   margin-bottom: 2rem;
+}
+
+.admin-users-content {
+   background: white;
+   border-radius: 12px;
+   overflow: hidden;
+   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+   .admin-users-page {
+      padding: 1rem 0.5rem;
+   }
+
+   .admin-users-header {
+      margin-bottom: 2rem;
+   }
+
+   .admin-users-header h1 {
+      font-size: 2rem;
+   }
+
+   .admin-users-subtitle {
+      font-size: 1rem;
+   }
+}

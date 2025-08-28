@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { mockConferences } from "../../data/mockData";
 import Loading from "../../shared/Loading/Loading";
 import ConferenceHeader from "../../components/ConferenceHeader/ConferenceHeader";
-import PersonList from "../../shared/PersonList/PersonList";
+import PersonList from "../../components/ConferencePersonList/ConferencePersonList";
 import "./ConferenceDetailPage.css";
 
 const ConferenceDetailPage = () => {
