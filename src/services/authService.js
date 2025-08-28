@@ -1,26 +1,13 @@
-import axios from 'axios';
+import apiClient from './apiClient';
 
-const API_BASE_URL = 'http://localhost:4555';
 const TOKEN_KEY = 'auth_token';
 const USER_KEY = 'current_user';
-
-// Configure axios defaults
-axios.defaults.baseURL = API_BASE_URL;
-
-// Add interceptor to include token in requests
-axios.interceptors.request.use((config) => {
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
 
 const authService = {
   // Login user with credentials
   async login(credentials) {
     try {
-      const response = await axios.post('/login', credentials);
+      const response = await apiClient.post('/login', credentials);
       
       // The API returns the token directly as a string, not in an object
       let token;
@@ -43,28 +30,23 @@ const authService = {
       
       throw new Error('No token received from server');
     } catch (error) {
-      console.error('Login error:', error);
-      
-      if (error.response?.status === 401 || error.response?.status === 403) {
+      // apiClient already handles error formatting, so we can use the structured error
+      if (error.status === 401 || error.status === 403) {
         throw new Error('Identifiants incorrects');
       }
       
-      throw new Error(
-        error.response?.data?.message || 
-        'Erreur de connexion. Vérifiez que le serveur est démarré.'
-      );
+      throw new Error(error.message || 'Erreur de connexion');
     }
   },
 
   // Sign up new user
   async signup(credentials) {
     try {
-      const response = await axios.post('/signup', credentials);
+      const response = await apiClient.post('/signup', credentials);
       return { success: true, user: response.data.user };
     } catch (error) {
-      console.error('Signup error:', error);
       throw new Error(
-        error.response?.data?.message || 
+        error.message || 
         'Erreur lors de l\'inscription. Cet identifiant est peut-être déjà utilisé.'
       );
     }
@@ -109,7 +91,7 @@ const authService = {
     }
 
     try {
-      const response = await axios.get('/isadmin');
+      const response = await apiClient.get('/isadmin');
       return response.data.isAdmin;
     } catch (error) {
       console.error('Error checking admin status:', error);

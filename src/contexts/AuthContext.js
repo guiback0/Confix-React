@@ -15,6 +15,7 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   // Check authentication status on mount
   useEffect(() => {
@@ -26,11 +27,17 @@ export const AuthProvider = ({ children }) => {
           
           setUser(currentUser);
           setIsAdmin(adminStatus);
+          setIsAuthenticated(true);
         } catch (error) {
           console.error('Auth initialization error:', error);
-          // Clear invalid token
+          // Clear invalid token and reset state
           authService.logout();
+          setUser(null);
+          setIsAdmin(false);
+          setIsAuthenticated(false);
         }
+      } else {
+        setIsAuthenticated(false);
       }
       setLoading(false);
     };
@@ -42,6 +49,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const result = await authService.login(credentials);
       setUser(result.user);
+      setIsAuthenticated(true);
       
       // Check admin status after login
       const adminStatus = await authService.isAdmin();
@@ -66,13 +74,14 @@ export const AuthProvider = ({ children }) => {
     authService.logout();
     setUser(null);
     setIsAdmin(false);
+    setIsAuthenticated(false);
   };
 
   const value = {
     user,
     isAdmin,
     loading,
-    isAuthenticated: authService.isAuthenticated(),
+    isAuthenticated,
     login,
     signup,
     logout
