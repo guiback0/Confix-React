@@ -1,0 +1,75 @@
+.admin-conferences-page {
+   max-width: 1200px;
+   margin: 0 auto;
+   padding: 20px;
+}
+
+.admin-conferences-header {
+   margin-bottom: 30px;
+}
+
+.admin-conferences-header h1 {
+   color: #333;
+   margin: 0 0 10px 0;
+   font-size: 2rem;
+   font-weight: 600;
+}
+
+.admin-conferences-header .subtitle {
+   color: #6c757d;
+   margin: 0;
+   font-size: 1.1rem;
+}
+
+.admin-conferences-actions {
+   display: flex;
+   justify-content: space-between;
+   gap: 1rem;
+   margin-bottom: 2rem;
+}
+.admin-conferences-actions button {
+  max-height: 55px;
+}
+
+.admin-conferences-controls {
+   flex: 1;
+   max-width: 400px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+.admin-conferences-content {
+   background: white;
+   border-radius: 12px;
+   overflow: hidden;
+   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+   .admin-conferences-page {
+      padding: 1rem 0.5rem;
+   }
+
+   .admin-conferences-header {
+      margin-bottom: 2rem;
+   }
+
+   .admin-conferences-header h1 {
+      font-size: 2rem;
+   }
+
+   .admin-conferences-subtitle {
+      font-size: 1rem;
+   }
+
+   .admin-conferences-actions {
+      flex-direction: column;
+      align-items: stretch;
+   }
+
+   .admin-conferences-controls {
+      max-width: none;
+   }
+}

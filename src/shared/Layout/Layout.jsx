@@ -15,7 +15,11 @@ const Layout = ({ children }) => {
                         Accueil
                      </Link>
                   </li>
-                 
+                  <li>
+                     <Link to="/admin/conferences" className="layout-nav-link">
+                        Conférences
+                     </Link>
+                  </li>
                   <li>
                      <Link to="/admin/users" className="layout-nav-link">
                         Utilisateurs
